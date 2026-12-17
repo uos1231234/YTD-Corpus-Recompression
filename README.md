@@ -11,6 +11,11 @@ Use the original JSONL shards for training. Keep YTD archives separately on
 a storage tier where a slower restore is acceptable. Test a restore on the
 intended recovery machine before relying on it.
 
+On [one public Stack V2 Edu shard](BENCHMARKS.md), YTD stored 474.45 MB
+of gzip data in 353.52 MB, saving **25.49%**. On a shared CPU runtime,
+packing with byte verification took 28 min 39 s and a separate restore took
+19 min 28 s. This is a measured tradeoff for a single shard.
+
 ## Try it
 
 Use Python 3.11 or later in an isolated environment. Run the following from a

@@ -39,12 +39,17 @@ python benchmark.py stack-edu-0094.json.gz --sha256 fab627a4e8add9478c5c08107cf5
 | YCR1 file | 353,520,193 bytes |
 | Reduction relative to gzip | 25.49% |
 | Pack, including byte comparison | 1,718.97 seconds |
+| Restore to a separate file | 1,168.26 seconds |
 
-The encoder reconstructed the original byte for byte and matched the published SHA-256 above. The gzip recipe
+An independent byte comparison and SHA-256 check matched the original
+after restoring to a new file. The archive produced in this run had digest
+`eefcd382b56ec4c7d96565c29a4cdc5f9c65b92d547a8dca18873aea460bfbec`.
+Compare the original gzip digest for recovery checks. Container metadata
+can vary across builds. The gzip recipe
 used compression level 9 and a final sync flush. The trial used a two-vCPU
 Google Colab CPU runtime on Linux, CPython 3.13.18, zlib 1.3 and PyPPMd
-1.3.3. Time is a wall clock measurement from one run sharing the machine
-with other checks. It excludes download, a separate exploratory recipe
+1.3.3. Times are wall clock measurements from one run sharing the machine
+with other checks. They exclude download, a separate exploratory recipe
 probe and an independent final file hash. The pack command rediscovers the
 recipe. Sizes include the archive metadata but exclude the Python runtime
 and package installation.
