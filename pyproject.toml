@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ytd-corpus-recompression"
+version = "0.1.0"
+description = "Byte-exact cold storage for gzip JSONL shards and nested tar.gz corpora"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["pyppmd==1.3.3"]
+
+[project.scripts]
+ytd = "ytd:main"
+
+[tool.setuptools]
+py-modules = ["ytd"]
